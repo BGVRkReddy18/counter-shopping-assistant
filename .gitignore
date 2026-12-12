@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/data/*.sqlite*
+backend/data/*.npy
+node_modules/
+.next/
+frontend/.env.local
+.DS_Store
+evals/results/
