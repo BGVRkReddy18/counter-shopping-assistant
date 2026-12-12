@@ -49,12 +49,16 @@ TOOL_LABELS = {
 async def lifespan(app: FastAPI):
     init_schema()
     if not store.list_users():
-        raise RuntimeError("Database is empty. Run: uv run python -m scripts.seed")
+        # Fresh host (e.g. a free cloud instance with an empty disk): build the demo store.
+        log.info("database is empty, seeding the demo store")
+        from scripts.seed import main as seed
+        seed()
     product_index(), policy_index()  # warm the indexes (and embedding model) before the first request
     async with AsyncSqliteSaver.from_conn_string(str(settings.checkpoint_path)) as saver:
         app.state.graph = build_graph(saver)
-        log.info("ready: provider=%s model=%s", settings.llm_provider,
-                 settings.anthropic_model if settings.llm_provider == "anthropic" else settings.ollama_model)
+        model = {"anthropic": settings.anthropic_model, "ollama": settings.ollama_model,
+                 "groq": settings.groq_model}[settings.llm_provider]
+        log.info("ready: provider=%s model=%s", settings.llm_provider, model)
         yield
 
 

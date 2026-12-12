@@ -17,6 +17,7 @@ dependencies = [
     "numpy>=1.26",
     "fastembed>=0.4",
     "aiosqlite>=0.20",
+    "langchain-groq>=1.0",
 ]
 
 [dependency-groups]

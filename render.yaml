@@ -1,0 +1,23 @@
+# Render Blueprint: the backend API as a free Docker web service.
+# Secrets (GROQ_API_KEY) and the frontend URL (CORS_ORIGINS) are asked for in the Render dashboard.
+services:
+  - type: web
+    name: counter-api
+    runtime: docker
+    plan: free
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: LLM_PROVIDER
+        value: groq
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: GROQ_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      # The free plan has 512 MB RAM; keyword search only keeps the server well inside it.
+      - key: USE_EMBEDDINGS
+        value: "false"

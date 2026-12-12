@@ -1,4 +1,4 @@
-"""Model factory. Claude by default; Ollama for free local development.
+"""Model factory. Claude by default; Ollama for free local development; Groq for a free hosted model.
 
 Notes on the Claude settings:
 - Claude Opus 5.5 always thinks (adaptive); `effort` is the dial. The router runs at low effort
@@ -26,6 +26,14 @@ def chat_model(role: Role = "agent") -> BaseChatModel:
 
         return ChatOllama(model=settings.ollama_model, base_url=settings.ollama_base_url, temperature=0)
 
+    if settings.llm_provider == "groq":
+        from langchain_groq import ChatGroq
+
+        if not settings.groq_api_key:
+            raise RuntimeError("LLM_PROVIDER=groq but GROQ_API_KEY is empty. Add it to .env.")
+        return ChatGroq(model=settings.groq_model, api_key=settings.groq_api_key, temperature=0,
+                        max_tokens=1024 if role == "router" else 4096, max_retries=2, timeout=60)
+
     from langchain_anthropic import ChatAnthropic
 
     return ChatAnthropic(
@@ -40,8 +48,10 @@ def chat_model(role: Role = "agent") -> BaseChatModel:
 
 
 def structured(model: BaseChatModel, schema):
-    # JSON-schema mode works on both providers and avoids forced tool calls.
-    return model.with_structured_output(schema, method="json_schema")
+    # JSON-schema mode avoids forced tool calls (Opus rejects them). Most Groq models don't support
+    # json_schema, so Groq uses a tool call instead.
+    method = "function_calling" if settings.llm_provider == "groq" else "json_schema"
+    return model.with_structured_output(schema, method=method)
 
 
 def text_of(content) -> str:

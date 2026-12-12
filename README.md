@@ -85,10 +85,19 @@ cd backend && uv run pytest        # 24 tests, no API calls
 uv run python -m scripts.seed      # reset the store to its initial state
 ```
 
+### Deploying (free)
+
+- **Backend → Render.** New → Blueprint → pick this repo; `render.yaml` sets up a free Docker service. Fill in
+  `GROQ_API_KEY` (free key from console.groq.com) and `CORS_ORIGINS` (`["https://<your-app>.vercel.app"]`).
+  The demo store seeds itself on first start. Free instances sleep when idle, so the first request takes ~1 min.
+- **Frontend → Vercel.** Import the repo, set Root Directory to `frontend`, and set `NEXT_PUBLIC_API_URL` to the
+  Render URL.
+
 ### Models
 
 The default is `claude-opus-5-5`: the router runs at `low` effort, the specialists at `medium`. Server-side
 refusal fallbacks are on, so a classifier false positive retries on another model instead of erroring.
+Set `LLM_PROVIDER=groq` for a free hosted model (`openai/gpt-oss-120b` via Groq), which is what the free deploy uses.
 Set `LLM_PROVIDER=ollama` to run free and locally on `llama3.2`. It works end to end, but small local models
 route and ground noticeably worse, which is a useful thing to see.
 
