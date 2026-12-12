@@ -5,6 +5,10 @@ Customers talk to it the way they'd talk to someone behind a shop counter. It se
 bag, checks out, tracks orders, books returns, and answers policy questions. Anything that moves money waits
 for the customer to sign off.
 
+**Live demo: [counter-shopping-assistant.vercel.app](https://counter-shopping-assistant.vercel.app)**
+Pick a customer from the header and start talking. It runs on free tiers, so if nobody has used it for a while
+the first reply can take up to a minute while the backend wakes up.
+
 ```
  you   Running shoes for flat feet, under ₹5,000
 
@@ -117,4 +121,5 @@ product's first colourway, set like a label on a box.
 - [x] Streaming API and frontend
 - [ ] Evaluation suite: routing accuracy, retrieval recall@k, task success, latency and cost per turn
 - [ ] LangSmith tracing
-- [ ] Docker Compose + Postgres checkpointer, CI, hosted demo
+- [x] Hosted demo (Vercel + Render + Groq, all free tiers)
+- [ ] Docker Compose + Postgres checkpointer, CI
