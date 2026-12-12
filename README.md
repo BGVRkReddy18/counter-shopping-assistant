@@ -88,7 +88,7 @@ uv run python -m scripts.seed      # reset the store to its initial state
 ### Deploying (free)
 
 - **Backend → Render.** New → Blueprint → pick this repo; `render.yaml` sets up a free Docker service. Fill in
-  `GROQ_API_KEY` (free key from console.groq.com) and `CORS_ORIGINS` (`["https://<your-app>.vercel.app"]`).
+  `GROQ_API_KEY` (free key from console.groq.com) and `CORS_ORIGINS` (your Vercel URL, e.g. `https://<your-app>.vercel.app`; comma-separate several).
   The demo store seeds itself on first start. Free instances sleep when idle, so the first request takes ~1 min.
 - **Frontend → Vercel.** Import the repo, set Root Directory to `frontend`, and set `NEXT_PUBLIC_API_URL` to the
   Render URL.
